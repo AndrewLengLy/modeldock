@@ -1,0 +1,23 @@
+# docker compose up --build
+# Serves the baked-in wine demo on http://localhost:8080.
+# To serve your own bundle, uncomment the volume and MODELDOCK_BUNDLE lines.
+services:
+  api:
+    build: .
+    image: modeldock:local
+    ports:
+      - "8080:8080"
+    environment:
+      MODELDOCK_MAX_BATCH: "1000"
+      MODELDOCK_LOG_LEVEL: "info"
+      # MODELDOCK_BUNDLE: /bundles/my-model
+    # volumes:
+    #   - ./bundles:/bundles:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
